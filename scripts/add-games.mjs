@@ -46,7 +46,10 @@ for (const [name] of files) {
 }
 for (const id of ids) if (!files.some(([n]) => n === `${id}.js`)) throw new Error(`${id} has a meta line but no file`);
 
-let n = Math.max(...[...cat.matchAll(/id: '[a-z0-9-]+', n: (\d+)/g)].map((m) => Number(m[1]).valueOf()).filter((v) => v < 201), 0);
+let n = Math.max(...[...cat.matchAll(/id: '[a-z0-9-]+', n: (\d+)/g)].map((m) => Number(m[1])), 0);
+// Corruption sits after the last game, so it does not count towards the next number.
+const corruptionN = Number(cat.match(/id: 'corruption', n: (\d+)/)?.[1] || 0);
+if (n === corruptionN) n -= 1;
 let entries = '';
 let goals = '';
 for (const line of meta) {
@@ -65,7 +68,7 @@ for (const line of meta) {
 const marker = "  {\n    id: 'corruption'";
 if (!cat.includes(marker)) throw new Error('could not find the Corruption entry in the catalogue');
 cat = cat.replace(marker, () => entries + marker);
-cat = cat.replace(/id: 'corruption', n: \d+/, 'id: \'corruption\', n: 202');
+cat = cat.replace(/id: 'corruption', n: \d+/, `id: 'corruption', n: ${n + 1}`);
 const gm = "  'corruption':";
 if (!ch.includes(gm)) throw new Error('could not find the Corruption goals');
 ch = ch.replace(gm, () => goals + gm);

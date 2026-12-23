@@ -1027,7 +1027,57 @@ export const CATALOG = [
     controls: 'Hold the mouse button and swipe', unit: 'pts',
   },
   {
-    id: 'corruption', n: 202, name: 'Corruption', tags: ['sandbox', 'glitch'],
+    id: 'kite-rings', n: 202, name: 'Kite Rings', tags: ['flying', 'arcade'],
+    blurb: 'Fly a kite through drifting rings while gusts of wind shove it about.',
+    controls: 'Arrows / WASD / stick', unit: 'pts',
+  },
+  {
+    id: 'drop-zone', n: 203, name: 'Drop Zone', tags: ['timing', 'aim'],
+    blurb: 'Drop parcels from a moving plane onto red roofs, one well-timed release at a time.',
+    controls: 'Space or click to drop', unit: 'pts',
+  },
+  {
+    id: 'parcel-sorter', n: 204, name: 'Parcel Sorter', tags: ['reflex', 'arcade'],
+    blurb: 'Parcels slide down the chute: send each one to the bin of its colour before it lands.',
+    controls: '1 2 3, arrows or click a bin', unit: 'pts',
+  },
+  {
+    id: 'wave-tuner', n: 205, name: 'Wave Tuner', tags: ['puzzle', 'timing'],
+    blurb: 'Match the wobbly signal by tuning the number and height of the waves.',
+    controls: 'Arrows / WASD', unit: 'pts',
+  },
+  {
+    id: 'stick-bridge', n: 206, name: 'Stick Bridge', tags: ['timing', 'arcade'],
+    blurb: 'Grow a bridge just long enough to reach the next pillar, then walk across.',
+    controls: 'Hold mouse or Space, then let go', unit: 'pts',
+  },
+  {
+    id: 'mole-digger', n: 207, name: 'Mole Digger', tags: ['strategy', 'arcade'],
+    blurb: 'Dig as deep as you can, dodging rocks and grabbing gems to keep your energy up.',
+    controls: 'Down, left, right (or click)', unit: 'pts',
+  },
+  {
+    id: 'gate-match', n: 208, name: 'Gate Match', tags: ['reflex', 'arcade'],
+    blurb: 'Change the ball\'s colour to match each gate as they come faster and faster.',
+    controls: '1-4, click a colour, or Space to cycle', unit: 'pts',
+  },
+  {
+    id: 'balloon-pilot', n: 209, name: 'Balloon Pilot', tags: ['flying', 'arcade'],
+    blurb: 'Burn and drift a hot-air balloon over the mountains without running out of fuel.',
+    controls: 'Hold Space, up or mouse', unit: 'm',
+  },
+  {
+    id: 'fire-brigade', n: 210, name: 'Fire Brigade', tags: ['aim', 'arcade'],
+    blurb: 'Hose down burning windows before the fire spreads and takes the whole building.',
+    controls: 'Hold the mouse button on a fire', unit: 'pts',
+  },
+  {
+    id: 'window-washer', n: 211, name: 'Window Washer', tags: ['arcade', 'casual'],
+    blurb: 'Scrub the grime off giant windows before the clock runs out.',
+    controls: 'Hold and scrub with the mouse', unit: 'pts',
+  },
+  {
+    id: 'corruption', n: 212, name: 'Corruption', tags: ['sandbox', 'glitch'],
     blurb: 'A bonus game: a copy of the arcade menu and a corruption panel to wreck it with. Glitch it, scramble it, melt it, crash it. It is only a copy, so the real arcade is never touched.',
     controls: 'Click a tile to corrupt it (Shift-click repairs) · use the panel on the right · C hides it · Space corrupts a random tile',
     unit: 'tiles', sandbox: true,
