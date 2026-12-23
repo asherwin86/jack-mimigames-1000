@@ -1077,7 +1077,57 @@ export const CATALOG = [
     controls: 'Hold and scrub with the mouse', unit: 'pts',
   },
   {
-    id: 'corruption', n: 212, name: 'Corruption', tags: ['sandbox', 'glitch'],
+    id: 'lighthouse-keeper', n: 212, name: 'Lighthouse Keeper', tags: ['aim', 'strategy'],
+    blurb: 'Swing the beam through the night and guide ships past the rocks.',
+    controls: 'Mouse or left and right', unit: 'pts',
+  },
+  {
+    id: 'orbit-swing', n: 213, name: 'Orbit Swing', tags: ['reflex', 'space'],
+    blurb: 'Circle the sun, hopping between two orbits to grab stars and dodge mines.',
+    controls: 'Hold mouse or Space for the inner ring', unit: 'pts',
+  },
+  {
+    id: 'scoop-tower', n: 214, name: 'Scoop Tower', tags: ['arcade', 'casual'],
+    blurb: 'Catch falling ice-cream scoops and keep the wobbling tower standing.',
+    controls: 'Mouse or left and right', unit: 'pts',
+  },
+  {
+    id: 'freeze-run', n: 215, name: 'Freeze Run', tags: ['timing', 'reflex'],
+    blurb: 'Sneak past the owl: run while it looks away and freeze when it turns.',
+    controls: 'Hold right, Space or mouse', unit: 'pts',
+  },
+  {
+    id: 'magnet-miner', n: 216, name: 'Magnet Miner', tags: ['arcade', 'reflex'],
+    blurb: 'Switch your magnet on to haul in gold, and off before it drags in a bomb.',
+    controls: 'Mouse to move, hold to pull', unit: 'pts',
+  },
+  {
+    id: 'firefly-lasso', n: 217, name: 'Firefly Lasso', tags: ['aim', 'casual'],
+    blurb: 'Draw loops round fireflies to catch them, without trapping a wasp.',
+    controls: 'Hold and draw a loop', unit: 'pts',
+  },
+  {
+    id: 'umbrella-walk', n: 218, name: 'Umbrella Walk', tags: ['arcade', 'casual'],
+    blurb: 'Hold the umbrella over a wandering cat while the wind slants the rain.',
+    controls: 'Mouse or left and right', unit: 'pts',
+  },
+  {
+    id: 'bounce-line', n: 219, name: 'Bounce Line', tags: ['aim', 'puzzle'],
+    blurb: 'Draw springboards to bounce a ball into the stars before it falls away.',
+    controls: 'Drag to draw a line', unit: 'pts',
+  },
+  {
+    id: 'piston-run', n: 220, name: 'Piston Run', tags: ['timing', 'arcade'],
+    blurb: 'Dash between the factory crushers, one gap at a time.',
+    controls: 'Hold right, Space or mouse', unit: 'pts',
+  },
+  {
+    id: 'tide-wall', n: 221, name: 'Tide Wall', tags: ['strategy', 'arcade'],
+    blurb: 'Pat sand back onto your wall as the waves wear it down.',
+    controls: 'Click the wall', unit: 'pts',
+  },
+  {
+    id: 'corruption', n: 222, name: 'Corruption', tags: ['sandbox', 'glitch'],
     blurb: 'A bonus game: a copy of the arcade menu and a corruption panel to wreck it with. Glitch it, scramble it, melt it, crash it. It is only a copy, so the real arcade is never touched.',
     controls: 'Click a tile to corrupt it (Shift-click repairs) · use the panel on the right · C hides it · Space corrupts a random tile',
     unit: 'tiles', sandbox: true,
