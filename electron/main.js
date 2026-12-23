@@ -12,12 +12,14 @@ const { autoUpdater } = electronUpdater;
 const { createOtherApp } = createRequire(import.meta.url)('./otherApp.cjs');   // CommonJS, shared with 51 Mimi Games
 const { createHostConfig } = createRequire(import.meta.url)('./hostConfig.cjs');
 const { createTailscale, PVP_PUBLIC_PORT } = createRequire(import.meta.url)('./tailscale.cjs');
+const { claimOnlyArcade } = createRequire(import.meta.url)('./oneArcade.cjs');
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPDATE_CHECK_EVERY_MS = 4 * 60 * 60 * 1000;
 
-// A second launch just brings the existing window forward instead of opening
-// a second copy of the whole arcade.
-if (!app.requestSingleInstanceLock()) app.quit();
+// Only one arcade is open at a time. If this one, 100 or 200 Mimi Games is open already, that window comes forward and this
+// launch ends here. exit, not quit: quitting this early would still start the window and the host server on the way out.
+const onlyArcade = claimOnlyArcade(app);
+if (!onlyArcade) app.exit(0);
 
 // Windows needs this to show notifications (bug reports) under the app's own name.
 app.setAppUserModelId('au.com.feesynergy.mimigames1000');
@@ -256,6 +258,7 @@ app.on('second-instance', () => {
 });
 
 app.whenReady().then(() => {
+  if (!onlyArcade) return;
   setUpOtherApp();
   createWindow();
   setUpHost();

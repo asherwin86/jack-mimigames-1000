@@ -2,6 +2,10 @@
  *  menu, under the trailer. Keep entries brief; this isn't a commit log. */
 export const CHANGELOG = [
   {
+    title: 'One arcade at a time',
+    detail: 'In the Windows app, if 100 or 200 Mimi Games is open and you open 1000 Mimi Games, the open one comes to the front instead, and the other way round. Close it first to play this one. Your scores here are still separate.',
+  },
+  {
     title: 'Merry Christmas, and a red and white sky',
     detail: 'The background is now half red and half white. Every few seconds it fades to black and comes back with the two sides swapped. The menu is dressed for Christmas: a decorated tree with twinkling lights and presents in each bottom corner, falling snow and a string of fairy lights along the top. It stays until 6 January. To turn it off, press Settings and then Holiday colours.',
   },
