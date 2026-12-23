@@ -1,7 +1,7 @@
 import { Flat, FW, FB, PALETTE } from '../engine/Flat.js';
 import { randInt, clamp } from '../engine/utils.js';
 
-const DOTS = 44;
+const DOTS = 90;
 const TIME = 60;
 const wave = (x, f, a) => Math.sin((x / FW) * Math.PI * f) * a;
 
@@ -11,7 +11,7 @@ export default class WaveTuner extends Flat {
     this.goal = []; this.mine = [];
     for (let i = 0; i < DOTS; i++) {
       const x = -FW + 0.6 + (i * (FW * 2 - 1.2)) / (DOTS - 1);
-      this.goal.push(this.disc(x, 0, 0.2, 0x2f8f6a, { z: 0 }));
+      this.goal.push(this.disc(x, 0, 0.3, 0x2f8f6a, { z: 0, shine: 0.45 }));
       this.mine.push(this.disc(x, 0, 0.14, PALETTE.amber, { z: 0.4 }));
     }
     this.f = 3; this.a = 3; this.t = TIME; this.solved = 0; this.hold = 0;
@@ -21,13 +21,13 @@ export default class WaveTuner extends Flat {
   }
 
   newSignal() {
-    do { this.gf = randInt(1, 8); this.ga = randInt(1, 6); } while (this.gf === this.f && this.ga === this.a);
+    do { this.gf = randInt(1, 5); this.ga = randInt(1, 6); } while (this.gf === this.f && this.ga === this.a);
   }
 
   update(dt) {
     this.t -= dt;
-    if (this.input.hit('ArrowRight', 'KeyD')) { this.f = clamp(this.f + 1, 1, 8); this.audio.blip(this.f); }
-    if (this.input.hit('ArrowLeft', 'KeyA')) { this.f = clamp(this.f - 1, 1, 8); this.audio.blip(this.f); }
+    if (this.input.hit('ArrowRight', 'KeyD')) { this.f = clamp(this.f + 1, 1, 5); this.audio.blip(this.f); }
+    if (this.input.hit('ArrowLeft', 'KeyA')) { this.f = clamp(this.f - 1, 1, 5); this.audio.blip(this.f); }
     if (this.input.hit('ArrowUp', 'KeyW')) { this.a = clamp(this.a + 1, 1, 6); this.audio.blip(this.a); }
     if (this.input.hit('ArrowDown', 'KeyS')) { this.a = clamp(this.a - 1, 1, 6); this.audio.blip(this.a); }
     const phase = this.time * 2;

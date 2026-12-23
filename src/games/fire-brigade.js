@@ -8,10 +8,10 @@ const wy = (r) => -3 + r * 3.1;
 
 export default class FireBrigade extends Flat {
   start() {
-    this.frame({ top: '#141a33', bottom: '#2b1c2e', panel: 0x4a3440, rails: 0x2a1c24 });
+    this.frame({ top: '#141a33', bottom: '#2b1c2e', panel: 0xa8604a, rails: 0x2a1c24 });
     this.fires = [];
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      this.rect(wx(c), wy(r), 2.2, 2.2, 0x1d2438, { z: -0.6, shine: 0.2 });
+      this.rect(wx(c), wy(r), 2.2, 2.2, 0x6f8fd0, { z: -0.6, shine: 0.45 });
       const flame = this.disc(wx(c), wy(r), 0.95, 0xff7a1a, { z: -0.1 });
       flame.visible = false;
       this.fires.push({ c, r, heat: 0, flame });

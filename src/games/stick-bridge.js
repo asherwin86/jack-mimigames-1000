@@ -15,7 +15,7 @@ export default class StickBridge extends Flat {
     this.hud.hint('Hold the mouse button or Space to grow the bridge, let go to drop it · too short or too long and you fall · land on the gold mark for a bonus');
   }
 
-  pillar(x, w) { return { x, w, mesh: this.rect(x + w / 2, (DECK + FB) / 2, w, DECK - FB, 0x2a1842, { shine: 0.15 }) }; }
+  pillar(x, w) { return { x, w, mesh: this.rect(x + w / 2, (DECK + FB) / 2, w, DECK - FB, 0xb48ae0, { shine: 0.45 }) }; }
 
   newGap() {
     const gap = rand(2, 10); const w = rand(1.4, 3.2);
