@@ -2,35 +2,11 @@ import * as THREE from 'three';
 import { box, lights, glow, rand, Burst, TAU, COLORS } from '../engine/utils.js';
 import { buildFlock } from './flyers.js';
 import { Settings } from '../engine/Settings.js';
-import { themeFor, seasonOverride, flashColour } from '../engine/Seasons.js';
+import { buildChristmas, isChristmas } from './Christmas.js';
+import { seasonOverride } from '../engine/Seasons.js';
+import { splitAt, paintSplit, makeVeil } from './SplitSky.js';
 
 const GRAD_H = 256;
-const STOPS = 12;
-
-/** Paints a vertical rainbow, offset by `shift` degrees of hue. */
-function paintRainbow(ctx, shift) {
-  const grad = ctx.createLinearGradient(0, 0, 0, GRAD_H);
-  for (let i = 0; i <= STOPS; i++) {
-    const t = i / STOPS;
-    // 1000 Mimi Games: the whole sky is orange, drifting a little between red-orange and amber.
-    const hue = 24 + Math.sin(t * Math.PI * 2 + shift * 0.0175) * 9;
-    // Held back from full saturation so the menu text stays readable on top.
-    const light = 34 + Math.sin(t * Math.PI) * 16;
-    grad.addColorStop(t, `hsl(${hue.toFixed(1)}, 64%, ${light.toFixed(1)}%)`);
-  }
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 2, GRAD_H);
-}
-
-/** The school holiday sky: one flat colour at a time, flashing through the palette. Returns the colour shown (kept dark enough for the menu text). */
-function paintTheme(ctx, palette, time) {
-  const c = new THREE.Color(flashColour(palette, time));
-  const hsl = {};
-  c.getHSL(hsl);
-  ctx.fillStyle = `hsl(${(hsl.h * 360).toFixed(1)}, ${(Math.min(0.85, hsl.s) * 100).toFixed(1)}%, 36%)`;
-  ctx.fillRect(0, 0, 2, GRAD_H);
-  return c;
-}
 
 /** 16x16 of mottled creeper green, drawn once and shared by every creeper. */
 function skinTexture() {
@@ -253,20 +229,24 @@ export function buildBackdrop(size, audio) {
   canvas.width = 2;
   canvas.height = GRAD_H;
   const ctx = canvas.getContext('2d');
-  let theme = null;   // 1000 Mimi Games keeps its orange sky all year round
-  let skyTime = 0;   // seconds the menu has been open, for the flashing holiday colours
-  const paintSky = (shift) => (theme ? paintTheme(ctx, theme.palette, skyTime) : paintRainbow(ctx, shift));
-  paintSky(0);
+  let redLeft = true;   // 1000 Mimi Games: half red, half white, changing sides in the dark (see SplitSky.js)
+  paintSplit(ctx, GRAD_H, redLeft);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.magFilter = THREE.NearestFilter;   // a crisp line down the middle, not a blend
+  tex.minFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
   scene.background = tex;
-  scene.fog = new THREE.Fog(0x4a2a12, 70, 240);
+  scene.fog = new THREE.Fog(0x5a1a22, 70, 240);
 
   lights(scene, { sky: 0xffffff, groundCol: 0x2a2340, intensity: 0.85 });
 
   const camera = new THREE.PerspectiveCamera(55, size.w / size.h, 0.1, 300);
   camera.position.set(0, 2, 26);
+  const christmas = buildChristmas(scene, camera);
+  const showChristmas = (on) => christmas.setVisible(on && isChristmas(new Date(), seasonOverride()));
+  showChristmas(Settings.get('seasonal', true));
 
   // Every prop hangs off this group: one flag hides the lot and leaves the sky.
   const props = new THREE.Group();
@@ -395,6 +375,7 @@ export function buildBackdrop(size, audio) {
   window.addEventListener('pointerdown', onDown);
   window.addEventListener('pointerup', onUp);
   const dispose = () => {
+    christmas.dispose();
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerleave', onLeave);
     window.removeEventListener('pointerdown', onDown);
@@ -480,8 +461,7 @@ export function buildBackdrop(size, audio) {
   };
 
   let t = 0;
-  let shift = 0;
-  let repaint = 0;
+  const setVeil = makeVeil(scene, camera);
   let blackSky = false;
 
   /** Swaps the cycling rainbow for a plain dark sky — the "Black sky" menu
@@ -490,28 +470,16 @@ export function buildBackdrop(size, audio) {
   const setBlack = (on) => {
     blackSky = !!on;
     scene.background = blackSky ? new THREE.Color(0x05060a) : tex;
+    scene.fog.color.setHex(blackSky ? 0x05060a : 0x5a1a22);
   };
 
   const update = (dt) => {
     t += dt;
-    skyTime = t;
+    christmas.update(dt, t);
 
-    // Cycle the hue. The gradient canvas is 2x256, so redrawing is cheap, but
-    // there is no point doing it more often than the eye can tell — or at
-    // all while the black sky is showing instead of it.
-    shift = (shift + dt * 16) % 360;
-    repaint -= dt;
-    if (repaint <= 0) {
-      repaint = 1 / 24;
-      if (blackSky) {
-        scene.fog.color.setHex(0x05060a);
-      } else {
-        paintSky(shift);
-        tex.needsUpdate = true;
-        if (theme) scene.fog.color.set(flashColour(theme.palette, skyTime)).multiplyScalar(0.25);
-        else scene.fog.color.setHSL(((shift + 180) % 360) / 360, 0.35, 0.16);
-      }
-    }
+    const sky = splitAt(t);
+    if (sky.redLeft !== redLeft) { redLeft = sky.redLeft; paintSplit(ctx, GRAD_H, redLeft); tex.needsUpdate = true; }
+    setVeil(blackSky ? 0 : sky.black);
 
     // Nyan Cat's jingle loops softly as ambient menu music, independent of
     // the props toggle — it's music, not one of the visible things in the sky.
@@ -627,7 +595,7 @@ export function buildBackdrop(size, audio) {
   const setMusic = (on) => { musicOn = !!on; };
   setMusic(Settings.get('music', true));
   /** Turns the special day / school holiday colours on or off (the "Holiday colours" toggle). */
-  const setSeasonal = () => { theme = null; paintSky(shift); tex.needsUpdate = true; };
+  const setSeasonal = (on) => showChristmas(on);
 
-  return { scene, camera, update, dispose, setProps, setBlack, setMusic, setSeasonal, theme: () => theme, shootingStars: shooting.stars };
+  return { scene, camera, update, dispose, setProps, setBlack, setMusic, setSeasonal, christmas, shootingStars: shooting.stars };
 }
