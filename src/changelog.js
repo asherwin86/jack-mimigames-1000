@@ -2,6 +2,10 @@
  *  menu, under the trailer. Keep entries brief; this isn't a commit log. */
 export const CHANGELOG = [
   {
+    title: 'Nyan Cat plays Christmas bells',
+    detail: 'While the Christmas theme is showing, Nyan Cat\'s tune rings out on bells, ding ding ding, and runs into Jingle Bells with sleigh bells shaking along. Press and hold the cat to hear it louder. The everyday tune comes back after 6 January.',
+  },
+  {
     title: 'One arcade at a time',
     detail: 'In the Windows app, if 100 or 200 Mimi Games is open and you open 1000 Mimi Games, the open one comes to the front instead, and the other way round. Close it first to play this one. Your scores here are still separate.',
   },
