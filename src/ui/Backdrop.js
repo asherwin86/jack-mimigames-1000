@@ -246,8 +246,8 @@ export function buildBackdrop(size, audio) {
   const camera = new THREE.PerspectiveCamera(55, size.w / size.h, 0.1, 300);
   camera.position.set(0, 2, 26);
   const christmas = buildChristmas(scene, camera);
-  const showChristmas = (on) => christmas.setVisible(on && isChristmas(new Date(), seasonOverride()));
-  showChristmas(Settings.get('seasonal', true));
+  const showChristmas = () => christmas.setVisible(isChristmas(new Date(), seasonOverride()));   // whatever "Holiday colours" says: it cannot be turned off
+  showChristmas();
 
   // Every prop hangs off this group: one flag hides the lot and leaves the sky.
   const props = new THREE.Group();
@@ -605,7 +605,7 @@ export function buildBackdrop(size, audio) {
   const setMusic = (on) => { musicOn = !!on; };
   setMusic(Settings.get('music', true));
   /** Turns the special day / school holiday colours on or off (the "Holiday colours" toggle). */
-  const setSeasonal = (on) => showChristmas(on);
+  const setSeasonal = () => showChristmas();
 
   return { scene, camera, update, dispose, setProps, setBlack, setMusic, setSeasonal, christmas, bells, shootingStars: shooting.stars };
 }
